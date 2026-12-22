@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a100f">
+  <meta name="description" content="Sinan Savucu’nun güç elektroniği ve gömülü sistem projeleri. BLDC motor sürücüsü, endüstriyel kontrol kartları ve analog sensör devreleri.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sinan Savucu | Güç Elektroniği ve Gömülü Sistemler">
+  <meta property="og:description" content="PCB tasarımı, gömülü yazılım ve güç elektroniği projeleri.">
+  <meta property="og:locale" content="tr_TR">
+  <title>Sinan Savucu | Güç Elektroniği ve Gömülü Sistemler</title>
+  <link rel="icon" type="image/png" href="./assets/simge.png">
+  <link rel="preload" as="font" type="font/woff" href="./assets/space.woff" crossorigin>
+  <link rel="stylesheet" href="./stil.css">
+  <link rel="stylesheet" href="./etkilesim.css">
+  <script type="module" src="./etkilesim.js"></script>
+  <script type="module" src="./osiloskop.js"></script>
+</head>
+<body id="baslangic">
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.1.77-.24.77-.54v-2.11c-3.14.68-3.8-1.33-3.8-1.33-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.07-.69.07-.69 1.13.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.23 3.3.94.1-.74.4-1.24.72-1.52-2.51-.29-5.15-1.25-5.15-5.59 0-1.23.44-2.24 1.16-3.03-.12-.29-.5-1.44.11-2.99 0 0 .95-.31 3.11 1.16a10.75 10.75 0 0 1 5.66 0c2.16-1.47 3.11-1.16 3.11-1.16.62 1.55.23 2.7.12 2.99a4.4 4.4 0 0 1 1.16 3.03c0 4.35-2.65 5.3-5.17 5.58.41.35.77 1.04.77 2.1v3.11c0 .31.2.66.78.55A11.3 11.3 0 0 0 12 .9Z"/>
+    </symbol>
+    <symbol id="linkedin-icon" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.67 2 3.5v17c0 .83.69 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9.5h3V19ZM6.5 8.2a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 19h-3v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46V19h-3V9.5h2.88v1.3h.04c.4-.75 1.37-1.54 2.82-1.54 3.01 0 3.6 1.98 3.6 4.56V19Z"/>
+    </symbol>
+    <symbol id="mail-icon" viewBox="0 0 24 24">
+      <g stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+      </g>
+    </symbol>
+    <symbol id="trace-icon" viewBox="0 0 42 32">
+      <g stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 17h7l5-13 7 24 5-11h8"/><circle cx="3" cy="17" r="1.65"/><circle cx="39" cy="17" r="1.65"/>
+      </g>
+    </symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap navigation">
+      <a class="brand" href="#baslangic" aria-label="Sinan Savucu, sayfa başı">
+        <svg class="brand-mark" aria-hidden="true"><use href="#trace-icon"/></svg>
+        <span class="brand-name">Sinan Savucu</span>
+      </a>
+      <nav id="site-nav" aria-label="Ana menü">
+        <a href="#projeler">Projeler</a>
+        <a href="#deneyim">Deneyim</a>
+        <a href="#egitim">Eğitim</a>
+        <a href="#yetenekler">Yetkinlikler</a>
+      </nav>
+      <div class="social">
+        <a href="https://github.com/Savucu" aria-label="GitHub profilim" title="GitHub"><svg aria-hidden="true"><use href="#github-icon"/></svg></a>
+        <a href="https://www.linkedin.com/in/sinan-savucu-55a304223/" aria-label="LinkedIn profilim" title="LinkedIn"><svg aria-hidden="true"><use href="#linkedin-icon"/></svg></a>
+      </div>
+      <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menü" type="button" hidden><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="hero" aria-labelledby="ad">
+
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="hero-role mono">Güç Elektroniği Tasarım Mühendisi</p>
+          <h1 id="ad"><span>Sinan</span> <span>Savucu</span></h1>
+          <p class="hero-intro">BLDC motor sürücüleri ve endüstriyel kontrol kartları tasarlıyorum. STM32 için C ile yazılım geliştiriyor, prototipleri osiloskopla test ediyorum.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projeler">Projeleri incele</a>
+            <a class="button button-secondary" href="#iletisim"><svg aria-hidden="true"><use href="#mail-icon"/></svg>İletişime geç</a>
+          </div>
+        </div>
+        <figure class="hero-image">
+          <div class="hero-photo">
+            <canvas class="scope-backdrop" aria-hidden="true" hidden></canvas>
+            <div class="reticle" aria-hidden="true"></div>
+            <div class="hero-board-surface">
+              <img src="./assets/pyro-ust.webp" width="937" height="512" fetchpriority="high" alt="Pyro sensör kartının üstten 3B görünümü. Regülatör, C2 kapasitörü, LM358 ve TP1 görünüyor.">
+              <button class="probe-point" type="button" data-probe="regulator" aria-label="Regülatör, 24 V’tan 12 V’a geçiş" aria-pressed="false" aria-controls="hero-osiloskop" hidden>
+                <span class="probe-ring" aria-hidden="true"></span>
+              </button>
+              <button class="probe-point" type="button" data-probe="capacitor" aria-label="C2 kapasitörünün alt ucu, üstel dolum" aria-pressed="false" aria-controls="hero-osiloskop" hidden>
+                <span class="probe-ring" aria-hidden="true"></span>
+              </button>
+              <button class="probe-point" type="button" data-probe="lm358" aria-label="LM358 karşılaştırıcı çıkışı, sağdaki üstten ikinci bacak" aria-pressed="false" aria-controls="hero-osiloskop" hidden>
+                <span class="probe-ring" aria-hidden="true"></span>
+              </button>
+              <button class="probe-point" type="button" data-probe="tp1" aria-label="TP1, analog sinyal" aria-pressed="false" aria-controls="hero-osiloskop" hidden>
+                <span class="probe-ring" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <figcaption class="mono scope-caption">
+            <span class="scope-reading" id="hero-osiloskop" role="status"><svg aria-hidden="true"><use href="#trace-icon"/></svg><span class="scope-signal">Ölçüm noktası seç</span><span class="scope-values"></span></span>
+            <a href="#pyro-montaj">Pyro sensör kartı</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="projeler" aria-label="Projeler">
+      <div class="wrap project-index">
+        <h2>Seçili projeler</h2>
+        <div class="project-links mono">
+          <a href="#montaj">BLDC</a>
+          <a href="#slave-eco-montaj">SlaveECO</a>
+          <a href="#pyro-montaj">Pyro</a>
+        </div>
+      </div>
+      <section class="section wrap assembly" id="montaj" data-board="bldc" aria-labelledby="montaj-baslik">
+        <div class="assembly-track" id="bldc-detay">
+          <div class="assembly-panel project-showcase">
+            <div class="project-description">
+              <h2 class="project-title" id="montaj-baslik">BLDC Motor Sürücüsü</h2>
+              <h3>Hall sensörlü üç fazlı sürücü</h3>
+              <p>SAVHATEK’teki uzun dönem stajımda laboratuvar testleri için tek katmanlı bir sürücü kartı tasarladım. Üç fazlı inverterde üç IR2104 kapı sürücüsü ve altı IRFZ44N MOSFET kullandım.</p>
+              <p>STM32F103C8T6 ile Hall sensörlerinden rotor konumunu okudum ve altı adımlı komütasyon uyguladım. Faz geçişlerinin zamanlamasını osiloskopla doğruladım.</p>
+              <dl class="project-facts">
+                <div><dt>Nominal motor</dt><dd>36 V · 250 W</dd></div>
+                <div><dt>PWM frekansı</dt><dd>20 kHz</dd></div>
+                <div><dt>Yüksüz akım</dt><dd>0,4–0,5 A</dd></div>
+              </dl>
+              <div class="project-actions">
+                <a href="https://github.com/Savucu/BLDC-ESC"><svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub’da incele</a>
+                <a class="media-link" href="./assets/bldc-prototip.jpg" data-title="BLDC motor sürücüsü · Güç katı prototipi">Prototip fotoğrafı</a>
+              </div>
+            </div>
+
+            <figure class="assembly-figure">
+              <div class="assembly-screen">
+                <img class="assembly-fallback" src="./assets/bldc-prototip.jpg" alt="BLDC sürücü prototipinde üç fazlı güç katı" loading="lazy">
+                <canvas width="960" height="600" role="img" aria-label="BLDC motor sürücü kartının temsili montajı. Mikrodenetleyici, sürücüler, MOSFET’ler ve konnektörler kart üzerinde birleşiyor."></canvas>
+              </div>
+              <div class="assembly-progress" aria-hidden="true" hidden><span></span></div>
+              <ol class="assembly-steps" aria-label="Montaj aşamaları">
+                <li><strong>Baskı devre kartı</strong><span>Tek katmanlı PCB</span></li>
+                <li><strong>Kontrol katı</strong><span>STM32F103C8T6</span></li>
+                <li><strong>Sürücü ve güç katı</strong><span>3 × IR2104 · 6 × IRFZ44N</span></li>
+                <li><strong>Bağlantılar</strong><span>Güç, üç faz ve Hall sensörleri</span></li>
+              </ol>
+              <figcaption class="assembly-caption mono">
+                <span>Temsili yerleşim</span>
+                <button class="assembly-play mono" type="button" hidden>
+                  <span class="assembly-play-icon" aria-hidden="true"></span>
+                  Montajı oynat
+                </button>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap assembly" id="slave-eco-montaj" data-board="slave-eco" aria-labelledby="slave-eco-baslik">
+        <div class="assembly-track" id="slave-eco-detay">
+          <div class="assembly-panel project-showcase">
+            <div class="project-description">
+              <h2 class="project-title" id="slave-eco-baslik">SlaveECO Röle ve Kontrol Kartı</h2>
+              <h3>Endüstriyel dondurma makinesi kontrolü</h3>
+              <p>STM32G473 tabanlı kartı KiCad’de yeniden tasarladım. Hazne ve silindir sıcaklığını ölçmek için PT100 ve MAX31865 yerine filtreli ADC girişlerine bağlı iki NTC prob kullandım.</p>
+              <p>Panonun 12 V beslemesini doğrudan kullanarak karttaki DC/DC dönüştürücüyü kaldırdım. İnverterin 0–10 V geri bildirimini ADC için 0–3,125 V aralığına ölçekledim.</p>
+              <p>Kart prototip üretim aşamasında. Malzeme listesine göre kart başına tahmini bileşen maliyeti önceki tasarımdan yaklaşık <strong>%56</strong> daha düşük.</p>
+              <dl class="project-facts">
+                <div><dt>Bileşen sayısı</dt><dd>282 → 194</dd></div>
+                <div><dt>Röle sayısı</dt><dd>8 → 5</dd></div>
+                <div><dt>Besleme</dt><dd>12 V DC</dd></div>
+              </dl>
+            </div>
+
+            <figure class="assembly-figure">
+              <div class="assembly-screen">
+                <img class="assembly-fallback" src="./assets/slave-eco-3b.webp" alt="SlaveECO kontrol kartının 3B çizimi" loading="lazy">
+                <canvas width="960" height="600" role="img" aria-label="SlaveECO kartının montajı. STM32G473 U13’e, beş röle de K1–K5 ayak izlerine yerleşiyor."></canvas>
+              </div>
+              <div class="assembly-progress" aria-hidden="true" hidden><span></span></div>
+              <ol class="assembly-steps" aria-label="Montaj aşamaları">
+                <li><strong>Baskı devre kartı</strong><span>SlaveECO</span></li>
+                <li><strong>Mikrodenetleyici</strong><span>U13 · STM32G473RCT6 · LQFP64</span></li>
+                <li><strong>Röleler ve çevre bileşenleri</strong><span>K1–K5 · Besleme ve sinyal devreleri</span></li>
+                <li><strong>Konnektörler</strong><span>Besleme ve saha bağlantıları</span></li>
+              </ol>
+              <figcaption class="assembly-caption mono">
+                <a class="assembly-link assembly-reference media-link" href="./assets/slave-eco-3b.webp" data-title="SlaveECO · 3B kart çizimi">3B çizimi gör</a>
+                <button class="assembly-play mono" type="button" hidden>
+                  <span class="assembly-play-icon" aria-hidden="true"></span>
+                  Montajı oynat
+                </button>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap assembly" id="pyro-montaj" data-board="pyro" aria-labelledby="pyro-montaj-baslik">
+        <div class="assembly-track" id="pyro-sensor">
+          <div class="assembly-panel project-showcase">
+            <div class="project-description">
+              <h2 class="project-title" id="pyro-montaj-baslik">Pyro Sensör Tetikleme Devresi</h2>
+              <h3>Bardak doluluğunun algılanması</h3>
+              <p>Soğuk ürün bardakta hedef seviyeye ulaştığında PLC’ye 24 V sinyal gönderen bir kart tasarladım. Piroelektrik sensörün çıkışını RC filtreden geçirdim. LM358 ile bu sinyali ayarlanabilir bir referans gerilimiyle karşılaştırdım.</p>
+              <p>Eşik çevresindeki tekrarlı tetiklenmeleri azaltmak için histerezis kullandım. Kısa süreli darbelerin çıkışa etkisini incelemek için LTspice’ta bir test devresi hazırladım.</p>
+              <dl class="project-facts">
+                <div><dt>Karşılaştırıcı</dt><dd>LM358</dd></div>
+                <div><dt>Analog besleme</dt><dd>12 V</dd></div>
+                <div><dt>PLC çıkışı</dt><dd>24 V</dd></div>
+              </dl>
+              <div class="project-actions">
+                <a href="https://github.com/Savucu/Pyro-4100-LTspice"><svg aria-hidden="true"><use href="#github-icon"/></svg>LTspice dosyaları</a>
+                <a href="#baslangic">Örnek sinyalleri incele</a>
+              </div>
+            </div>
+
+            <figure class="assembly-figure">
+              <div class="assembly-screen">
+                <img class="assembly-fallback" src="./assets/pyro-3b.webp" alt="Pyro sensör kartının 3B çizimi" loading="lazy">
+                <canvas width="960" height="600" role="img" aria-label="Pyro sensör kartının montajı. Regülatör, LM358, anahtar ve SMD bileşenler kart üzerindeki ayak izlerine yerleşiyor."></canvas>
+              </div>
+              <div class="assembly-progress" aria-hidden="true" hidden><span></span></div>
+              <ol class="assembly-steps" aria-label="Montaj aşamaları">
+                <li><strong>Baskı devre kartı</strong><span>Pyro sensör kartı</span></li>
+                <li><strong>Besleme ve koruma</strong><span>24 V → 12 V · F1 · D1</span></li>
+                <li><strong>Sinyal işleme</strong><span>LM358 · Q1 · Q2</span></li>
+                <li><strong>Pasif bileşenler</strong><span>Dirençler ve kapasitörler</span></li>
+              </ol>
+              <figcaption class="assembly-caption mono">
+                <a class="assembly-link assembly-reference media-link" href="./assets/pyro-3b.webp" data-title="Pyro · 3B kart çizimi">3B çizimi gör</a>
+                <button class="assembly-play mono" type="button" hidden>
+                  <span class="assembly-play-icon" aria-hidden="true"></span>
+                  Montajı oynat
+                </button>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap studies" aria-labelledby="projeler-baslik">
+        <div class="section-heading"><h2 id="projeler-baslik">Diğer çalışmalar</h2></div>
+        <details class="project-details">
+          <summary>Hall sensörlü ve sensörsüz BLDC geliştirme kartı<span class="details-icon" aria-hidden="true"></span></summary>
+          <div class="details-copy"><p>Farklı motor kontrol algoritmalarını tek kartta deneyebilmek için 30 V DC bara ile çalışan üç fazlı bir inverter tasarladım. Arduino Nano ile rotor konumunu Hall sensörlerinden okudum. Faz akımlarını ACS712 sensörleriyle izledim.</p></div>
+        </details>
+        <details class="project-details">
+          <summary>NTC ile sıcaklık ölçümü<span class="details-icon" aria-hidden="true"></span></summary>
+          <div class="details-copy">
+            <p>NTC probunu 10 kΩ seri dirençli bir gerilim bölücü ve filtreli ADC girişiyle okudum. Direnci Beta modeliyle sıcaklığa çevirdim. Ölçümlerimde prob direnci 39 °C’de yaklaşık 6,43 kΩ, −6 °C’de ise 35,65 kΩ oldu.</p>
+            <a class="media-link" href="./assets/ntc-olcum-notlari.webp" data-title="NTC · Farklı sıcaklıklarda ölçüm notlarım">Ölçüm notlarını gör</a>
+          </div>
+        </details>
+        <details class="project-details">
+          <summary>3,9 inç TFT ekran arayüz kartı<span class="details-icon" aria-hidden="true"></span></summary>
+          <div class="details-copy"><p>480 × 128 piksel IPS ekran için hazırladığım tasarımda STM32F429ZI ve STM32U5G9ZJ mikrodenetleyicilerini hedefledim. Görüntü aktarımı için LTDC üzerinden 24 bit RGB, dokunmatik panel için I²C bağlantısı planladım.</p></div>
+        </details>
+        <details class="project-details">
+          <summary>Güç elektroniği simülasyonları<span class="details-icon" aria-hidden="true"></span></summary>
+          <div class="details-copy"><p>IR2104 kapı sürücüsünü LTspice modeline ekleyerek inverterin tek faz kolunu simüle ettim. Güç devreleriyle ilgili diğer simülasyonlarımı GitHub’da paylaşıyorum.</p><a href="https://github.com/Savucu/Power-Electronic">Simülasyonları incele</a></div>
+        </details>
+      </section>
+    </section>
+
+    <section class="section wrap" id="deneyim" aria-labelledby="deneyim-baslik">
+      <div class="section-heading">
+        <h2 id="deneyim-baslik">İş deneyimi</h2>
+      </div>
+      <div class="experience">
+        <article class="experience-row">
+          <header>
+            <p class="experience-place mono">Kristal Endüstriyel</p>
+            <h3>Ar-Ge Gömülü Sistemler Mühendisi</h3>
+            <p class="experience-date mono"><time datetime="2026-09">Eylül 2026</time> – Günümüz</p>
+          </header>
+          <ul class="experience-description experience-highlights">
+            <li>Tekli ve çiftli dondurma makinelerinde motor ve röle kontrolü için STM32 üzerinde C ile yazılım geliştiriyorum. Mod geçişlerini ve hata durumunda güvenli duruşu simülasyonda ve kart üzerinde test ediyorum.</li>
+            <li>Çiftli makinelerde üniteleri bağımsız kontrol etmek için Master ve Slave kartlar arasındaki UART haberleşmesini geliştirdim. Raspberry Pi üzerindeki Qt arayüzüne veri aktarımını doğruladım.</li>
+            <li><a class="assembly-link" href="#slave-eco-montaj">SlaveECO röle kartını</a> KiCad’de yeniden tasarladım. NTC probların farklı sıcaklıklardaki dirençlerini ölçtüm ve sıcaklık ölçümünü filtreli ADC girişlerine taşıdım.</li>
+          </ul>
+        </article>
+        <article class="experience-row">
+          <header>
+            <p class="experience-place mono">SAVHATEK Savunma Sanayii</p>
+            <h3>Ar-Ge Mühendisi</h3>
+            <p class="experience-qualifier">Uzun dönem stajyeri</p>
+            <p class="experience-date mono"><time datetime="2026-03">Mart</time> – <time datetime="2026-06">Haziran 2026</time></p>
+          </header>
+          <ul class="experience-description experience-highlights">
+            <li>Üç fazlı <a class="assembly-link" href="#montaj">BLDC motor sürücüsünün</a> tasarım, prototipleme ve test aşamalarını yürüttüm. STM32 Blue Pill üzerinde Hall sensörlü sürüş algoritmasını geliştirdim ve güç katının anahtarlamasını test ettim.</li>
+          </ul>
+        </article>
+        <article class="experience-row">
+          <header>
+            <p class="experience-place mono">ASELSAN</p>
+            <h3>Elektronik Kart Üretimi ve Test Mühendisi</h3>
+            <p class="experience-qualifier">Stajyer</p>
+            <p class="experience-date mono"><time datetime="2025-08">Ağustos</time> – <time datetime="2025-09">Eylül 2025</time></p>
+          </header>
+          <p class="experience-description">Elektronik kart üretiminde PCB montajına, temel testlere ve kalite kontrole destek verdim. Üretime ait teknik dokümantasyonun takibinde görev aldım.</p>
+        </article>
+        <article class="experience-row">
+          <header>
+            <p class="experience-place mono">ASAT Genel Müdürlüğü</p>
+            <h3>Elektrik-Elektronik Mühendisi</h3>
+            <p class="experience-qualifier">Stajyer</p>
+            <p class="experience-date mono"><time datetime="2024-08">Ağustos</time> – <time datetime="2024-09">Eylül 2024</time></p>
+          </header>
+          <p class="experience-description">Elektrik panoları ile ölçüm ve kontrol sistemlerinin saha ve tesis uygulamalarına destek verdim. Bakım, kontrol ve teknik raporlama çalışmalarına katıldım.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="egitim" aria-labelledby="egitim-baslik">
+      <div class="section-heading">
+        <h2 id="egitim-baslik">Eğitim</h2>
+      </div>
+      <div class="experience">
+        <article class="experience-row">
+          <header>
+            <p class="experience-place mono">Akdeniz Üniversitesi</p>
+            <h3>Elektrik-Elektronik Mühendisliği</h3>
+            <p class="experience-qualifier">Lisans · %30 İngilizce eğitim</p>
+            <p class="experience-date mono"><time datetime="2020">2020</time> – <time datetime="2026">2026</time></p>
+          </header>
+          <div class="experience-description">
+            <p class="education-honors">Yüksek Onur Derecesi</p>
+            <p>GANO <strong>3,50 / 4,00</strong></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section skills-section wrap" id="yetenekler" aria-labelledby="yetenekler-baslik">
+      <div class="section-heading">
+        <h2 id="yetenekler-baslik">Teknik yetkinlikler</h2>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-group">
+          <h3>Güç elektroniği</h3>
+          <ul>
+            <li>Üç fazlı DC/AC inverterler ve BLDC motor sürücüleri</li>
+            <li>MOSFET kapı sürme ve PWM ile kontrol</li>
+            <li>DC/DC düşürücü dönüştürücüler (buck)</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>PCB tasarımı</h3>
+          <ul>
+            <li>KiCad, Altium Designer ve EasyEDA</li>
+            <li>Şematik tasarım, bileşen yerleşimi ve hat yönlendirme</li>
+            <li>Ayak izi, Gerber dosyaları ve malzeme listesi (BOM) hazırlama</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Gömülü yazılım</h3>
+          <ul>
+            <li>Gömülü C, STM32 HAL, STM32CubeIDE, CubeMX ve ST-LINK</li>
+            <li>TIM1, ADC, UART, I²C, EEPROM ve RTC</li>
+            <li>Raspberry Pi ve Qt ile kullanıcı arayüzü entegrasyonu</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Simülasyon, test ve ölçüm</h3>
+          <ul>
+            <li>LTspice ile analog devre ve güç devresi simülasyonu</li>
+            <li>Osiloskop ve multimetre ile prototip testi</li>
+            <li>MIL-STD-461 ve MIL-STD-704 hakkında temel bilgi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="iletisim" aria-labelledby="iletisim-baslik">
+      <div class="wrap contact-content">
+        <div>
+          <h2 id="iletisim-baslik">İletişim</h2>
+          <a class="address" href="mailto:sinansavucu@hotmail.com">sinansavucu@hotmail.com</a>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/Savucu"><svg aria-hidden="true"><use href="#github-icon"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/sinan-savucu-55a304223/"><svg aria-hidden="true"><use href="#linkedin-icon"/></svg>LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="image-viewer" aria-labelledby="image-caption">
+    <form method="dialog">
+      <h2 id="image-caption"></h2>
+      <button aria-label="Görseli kapat" type="submit" autofocus>×</button>
+    </form>
+    <img alt="">
+  </dialog>
+  <script type="module" src="./gorsel.js"></script>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content mono">
+      <span>Sinan Savucu · Antalya, Türkiye</span>
+      <a href="#baslangic">Başa dön</a>
+    </div>
+  </footer>
+</body>
+</html>
