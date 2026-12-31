@@ -13,10 +13,9 @@
   <title>Sinan Savucu | Güç Elektroniği ve Gömülü Sistemler</title>
   <link rel="icon" type="image/png" href="./assets/simge.png">
   <link rel="preload" as="font" type="font/woff" href="./assets/space.woff" crossorigin>
-  <link rel="stylesheet" href="./stil.css">
-  <link rel="stylesheet" href="./etkilesim.css">
-  <script type="module" src="./etkilesim.js"></script>
-  <script type="module" src="./osiloskop.js"></script>
+  <link rel="stylesheet" href="./stil.css?v=2">
+  <link rel="stylesheet" href="./etkilesim.css?v=2">
+  <script type="module" src="./etkilesim.js?v=2"></script>
 </head>
 <body id="baslangic">
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -60,42 +59,14 @@
 
   <main id="icerik">
     <section class="hero" aria-labelledby="ad">
-
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="hero-role mono">Güç Elektroniği Tasarım Mühendisi</p>
-          <h1 id="ad"><span>Sinan</span> <span>Savucu</span></h1>
-          <p class="hero-intro">BLDC motor sürücüleri ve endüstriyel kontrol kartları tasarlıyorum. STM32 için C ile yazılım geliştiriyor, prototipleri osiloskopla test ediyorum.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projeler">Projeleri incele</a>
-            <a class="button button-secondary" href="#iletisim"><svg aria-hidden="true"><use href="#mail-icon"/></svg>İletişime geç</a>
-          </div>
+      <div class="wrap hero-copy">
+        <p class="hero-role mono">Güç Elektroniği Tasarım Mühendisi</p>
+        <h1 id="ad"><span>Sinan</span> <span>Savucu</span></h1>
+        <p class="hero-intro">BLDC motor sürücüleri ve endüstriyel kontrol kartları tasarlıyorum. STM32 için C ile yazılım geliştiriyor, prototipleri osiloskopla test ediyorum.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projeler">Projeleri incele</a>
+          <a class="button button-secondary" href="#iletisim"><svg aria-hidden="true"><use href="#mail-icon"/></svg>İletişime geç</a>
         </div>
-        <figure class="hero-image">
-          <div class="hero-photo">
-            <canvas class="scope-backdrop" aria-hidden="true" hidden></canvas>
-            <div class="reticle" aria-hidden="true"></div>
-            <div class="hero-board-surface">
-              <img src="./assets/pyro-ust.webp" width="937" height="512" fetchpriority="high" alt="Pyro sensör kartının üstten 3B görünümü. Regülatör, C2 kapasitörü, LM358 ve TP1 görünüyor.">
-              <button class="probe-point" type="button" data-probe="regulator" aria-label="Regülatör, 24 V’tan 12 V’a geçiş" aria-pressed="false" aria-controls="hero-osiloskop" hidden>
-                <span class="probe-ring" aria-hidden="true"></span>
-              </button>
-              <button class="probe-point" type="button" data-probe="capacitor" aria-label="C2 kapasitörünün alt ucu, üstel dolum" aria-pressed="false" aria-controls="hero-osiloskop" hidden>
-                <span class="probe-ring" aria-hidden="true"></span>
-              </button>
-              <button class="probe-point" type="button" data-probe="lm358" aria-label="LM358 karşılaştırıcı çıkışı, sağdaki üstten ikinci bacak" aria-pressed="false" aria-controls="hero-osiloskop" hidden>
-                <span class="probe-ring" aria-hidden="true"></span>
-              </button>
-              <button class="probe-point" type="button" data-probe="tp1" aria-label="TP1, analog sinyal" aria-pressed="false" aria-controls="hero-osiloskop" hidden>
-                <span class="probe-ring" aria-hidden="true"></span>
-              </button>
-            </div>
-          </div>
-          <figcaption class="mono scope-caption">
-            <span class="scope-reading" id="hero-osiloskop" role="status"><svg aria-hidden="true"><use href="#trace-icon"/></svg><span class="scope-signal">Ölçüm noktası seç</span><span class="scope-values"></span></span>
-            <a href="#pyro-montaj">Pyro sensör kartı</a>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -206,7 +177,6 @@
               </dl>
               <div class="project-actions">
                 <a href="https://github.com/Savucu/Pyro-4100-LTspice"><svg aria-hidden="true"><use href="#github-icon"/></svg>LTspice dosyaları</a>
-                <a href="#baslangic">Örnek sinyalleri incele</a>
               </div>
             </div>
 

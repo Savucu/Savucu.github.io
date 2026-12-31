@@ -52,7 +52,7 @@ function enableNavigation() {
   window.addEventListener("resize", () => setOpen(false));
 }
 
-function enableHeroMotion(hero) {
+function enableHeroLight(hero) {
   let frame = 0;
   let pointer;
 
@@ -61,24 +61,15 @@ function enableHeroMotion(hero) {
     const bounds = hero.getBoundingClientRect();
     const localX = pointer.x - bounds.left;
     const localY = pointer.y - bounds.top;
-    const directionX = clamp(localX / bounds.width) * 2 - 1;
-    const directionY = clamp(localY / bounds.height) * 2 - 1;
     hero.style.setProperty("--pointer-x", localX + "px");
     hero.style.setProperty("--pointer-y", localY + "px");
     hero.style.setProperty("--pointer-light", "1");
-    hero.style.setProperty("--rotation-x", directionY * -5 + "deg");
-    hero.style.setProperty("--rotation-y", directionX * 7 + "deg");
-    hero.style.setProperty("--photo-x", directionX * -6 + "px");
-    hero.style.setProperty("--photo-y", directionY * -4 + "px");
-    hero.style.setProperty("--photo-scale", "1.045");
-    hero.style.setProperty("--reflection-x", directionX * 75 + "%");
   }
 
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
-    for (const property of ["--pointer-light", "--rotation-x", "--rotation-y",
-      "--photo-x", "--photo-y", "--photo-scale", "--reflection-x"]) {
+    for (const property of ["--pointer-light", "--pointer-x", "--pointer-y"]) {
       hero.style.removeProperty(property);
     }
   }
@@ -237,7 +228,7 @@ async function enableAssembly(section) {
 
 enableNavigation();
 const hero = document.querySelector(".hero");
-if (hero) enableHeroMotion(hero);
+if (hero) enableHeroLight(hero);
 for (const section of document.querySelectorAll(".assembly[data-board]")) {
   enableAssembly(section).catch(() => {
     section.classList.remove("assembly-ready", "assembly-motion", "assembly-pinned");

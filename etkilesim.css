@@ -1,64 +1,10 @@
-.scope-backdrop {
-  position: absolute;
-  left: -26%;
-  width: 149%;
-  top: -11%;
-  height: 122%;
-  opacity: .6;
-  mask-image: linear-gradient(90deg, transparent, black 22%, black 87%, transparent);
-  transition: opacity .24s ease;
-  pointer-events: none;
-}
-.hero[data-signal] .scope-backdrop { opacity: 1; }
-.reticle {
-  --stroke: linear-gradient(#96c9a780, #96c9a780);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    var(--stroke) left top / 17px 1px, var(--stroke) left top / 1px 17px,
-    var(--stroke) right top / 17px 1px, var(--stroke) right top / 1px 17px,
-    var(--stroke) left bottom / 17px 1px, var(--stroke) left bottom / 1px 17px,
-    var(--stroke) right bottom / 17px 1px, var(--stroke) right bottom / 1px 17px;
-  background-repeat: no-repeat;
-}
-.probe-point {
-  position: absolute;
-  display: grid;
-  width: clamp(1.75rem, 10cqi, 2.9rem);
-  aspect-ratio: 1;
-  padding: 0;
-  place-items: center;
-  color: var(--probe-color, var(--accent));
-  cursor: crosshair;
-  border-radius: 50%;
-  transform: translate(-50%,-50%);
-}
-.probe-point[data-probe="regulator"] { top: 26.6%; left: 46.42%; }
-.probe-point[data-probe="capacitor"] { top: 39.06%; left: 56.78%; }
-.probe-point[data-probe="lm358"] { top: 68.16%; left: 57.85%; }
-.probe-point[data-probe="tp1"] { top: 76.17%; left: 44.95%; }
-.probe-ring {
-  display: grid;
-  border: 1.5px solid currentColor;
-  background: #112018;
-  border-radius: 50%;
-  place-items: center;
-  width: .96rem;
-  height: .96rem;
-  box-shadow: 0 0 0 .13rem #080d0ba8,0 0 .6rem currentColor;
-  transition: transform .16s, box-shadow .16s;
-}
-.probe-ring::before { content: ""; display: block; width: 42%; height: 42%; background: currentColor; border-radius: 50%; }
-.probe-point[data-active] .probe-ring { transform: scale(1.25); box-shadow: 0 0 0 3px #0b130dbb,0 0 1rem currentColor; }
-.probe-point:focus-visible { outline: 2px solid var(--probe-color); outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero::after {
     position: absolute;
     z-index: -1;
     inset: 0;
     opacity: var(--pointer-light, 0);
-    background: radial-gradient(circle at var(--pointer-x, 73%) var(--pointer-y, 50%), #a7f7a911, transparent 27rem);
+    background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #a7f7a911, transparent 27rem);
     transition: opacity .25s;
     pointer-events: none;
     content: "";
@@ -209,7 +155,6 @@
   .assembly-steps li span { font-size: .8125rem; }
 }
 @media (max-width: 640px) {
-  .probe-ring { width: .82rem; height: .82rem; }
   .assembly-steps li { grid-template-columns: .5rem 1fr; padding: .3rem; font-size: .88rem; }
   .assembly-steps li span { display: none; }
   .assembly-steps li::before { margin-top: .3rem; }

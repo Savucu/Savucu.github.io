@@ -2,7 +2,7 @@
 
 [Güç elektroniği ve gömülü sistemler portfolyosu](https://savucu.github.io/)
 
-Bu sitede BLDC motor sürücüsü, SlaveECO röle ve kontrol kartı ile Pyro sensör tetikleme devresinin tasarım ve test süreçlerini anlatıyorum. Kart montajları ve osiloskop izleri temsili olarak çizilir.
+Bu sitede BLDC motor sürücüsü, SlaveECO röle ve kontrol kartı ile Pyro sensör tetikleme devresinin tasarım ve test süreçlerini anlatıyorum. Kart montajları temsili olarak çizilir.
 
 ## Proje depoları
 

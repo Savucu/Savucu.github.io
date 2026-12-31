@@ -81,65 +81,60 @@ nav a:hover, .social a:hover, .brand:hover, .project-links a:hover, .contact-lin
 .menu-toggle { display: none; }
 
 .hero {
-  isolation: isolate;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse at 76% 47%, #12372c87, transparent 49%), linear-gradient(113deg, #090f0e, #0b1512);
+  text-align: center;
+  background: radial-gradient(ellipse 66% 98% at 50% 40%, #12352985, transparent 90%), var(--background);
 }
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: linear-gradient(#97ecb111 1px,transparent 1px), linear-gradient(90deg,#97ecb111 1px,transparent 1px);
-  background-size: 2.5rem 2.5rem;
-  mask-image: radial-gradient(ellipse 52% 72% at 77% 47%, black 20%, transparent 100%);
+  background-image: linear-gradient(#97ecb10f 1px, transparent 1px), linear-gradient(90deg, #97ecb10f 1px, transparent 1px);
+  background-position: center center;
+  background-size: 2.75rem 2.75rem;
+  mask-image: radial-gradient(ellipse 70% 72% at center, #000 15%, transparent 98%);
 }
-.hero-layout {
-  display: grid;
-  grid-template-columns: .92fr 1.15fr;
+.hero-copy {
+  padding-block: clamp(4.5rem, 6vw, 6.5rem) clamp(4.5rem, 6.5vw, 7rem);
+}
+.hero-role {
+  display: flex;
   align-items: center;
-  gap: 2.6%;
-  padding-block: clamp(4rem, 6.3vw, 6.4rem) clamp(4.4rem, 7vw, 7.3rem);
+  justify-content: center;
+  gap: .9rem;
+  font-size: .91rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .055em;
 }
-.hero-copy { position: relative; z-index: 1; }
-.hero-role { display: flex; align-items: center; gap: .9rem; font-size: .91rem; color: var(--accent); text-transform: uppercase; letter-spacing: .055em; }
-.hero-role::before { content: ""; display: block; width: 2rem; height: 2px; background: currentColor; }
-.hero h1 { margin: .19em 0 .24em -.055em; font-size: clamp(5.5rem, 8.95vw, 8rem); letter-spacing: -.076em; line-height: .9; }
-.hero h1 span { display: block; }
+.hero-role::before, .hero-role::after { content: ""; width: 2rem; height: 1px; background: currentColor; }
+.hero h1 {
+  margin: 1.35rem 0 1.6rem;
+  font-size: clamp(3rem, 10vw, 8.8rem);
+  line-height: .99;
+  letter-spacing: -.07em;
+}
 .hero h1 span + span { color: var(--accent); }
-.hero-intro { max-width: 39ch; text-wrap: pretty; font-size: clamp(1.06rem, 1.5vw, 1.27rem); line-height: 1.56; color: #bdcbc3; letter-spacing: -.017em; }
-.hero-actions { gap: .875rem; margin-top: 2.05rem; }
+.hero-intro {
+  max-width: 63ch;
+  margin-inline: auto;
+  text-wrap: balance;
+  font-size: clamp(1.1rem, 1.5vw, 1.27rem);
+  line-height: 1.6;
+  color: #bdcbc3;
+  letter-spacing: -.017em;
+}
+.hero-actions { flex-wrap: wrap; justify-content: center; gap: .875rem; margin-top: 2.05rem; }
 .button { min-height: 3.2rem; justify-content: center; padding: .7rem 1.38rem; border-radius: .52rem; gap: .64rem; letter-spacing: -.02em; transition: background-color 200ms, border-color 200ms; }
 .button svg { width: 1.22rem; height: 1.22rem; }
 .button-primary { color: #101e15; background: var(--accent); }
 .button-primary:hover { background: #d4ffb9; }
 .button-secondary { border: 1px solid #54645b; }
 .button-secondary:hover { background: #17241d; border-color: var(--accent); }
-.hero-image { min-width: 0; position: relative; margin-top: .75rem; }
-.hero-photo { position: relative; display: grid; align-items: center; width: 100%; aspect-ratio: 1.52; }
-.hero-board-surface {
-  position: relative;
-  width: 105%;
-  margin-left: -.1%;
-  filter: drop-shadow(0 2.6rem 1.5rem #020b0975);
-  transform: perspective(95rem) rotateX(calc(23deg + var(--rotation-x, 0deg))) rotateY(calc(-8deg + var(--rotation-y, 0deg))) rotateZ(-12deg);
-  transition: transform .24s ease-out;
-  container-type: inline-size;
-}
-.hero-board-surface img, .hero-board-surface::before {
-  width: 100%;
-  clip-path: polygon(10.6% 11.3%, 85.2% 10.7%, 86.7% 11.5%, 88% 13.5%, 89% 16.4%, 89.5% 19.7%, 89.2% 77%, 88.8% 81.6%, 87.7% 84.6%, 86% 86.3%, 84.2% 86.9%, 11.3% 88.1%, 9.4% 87.7%, 7.8% 86.5%, 6.5% 84%, 5.9% 80.7%, 5.7% 76.8%, 5.1% 21.1%, 5.2% 17.6%, 6.1% 14.3%, 7.7% 12.3%, 9.1% 11.5%);
-}
-.hero-board-surface img { position: relative; filter: saturate(1.14) contrast(1.08) brightness(1.06); }
-.hero-board-surface::before { position: absolute; inset: 0; content: ""; transform: translate(-.23%,2.2%); background: linear-gradient(82deg,#296b4b 2%,#143d28 24%,#195030 67%,#356141); }
-.scope-caption { min-height: 3.15rem; margin-top: .75rem; font-size: .875rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
-.scope-caption a { padding-block: .6rem; }
-.scope-caption a:hover { color: var(--accent); }
-.scope-reading { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; color: var(--scope-color, var(--accent)); }
-.scope-reading svg { width: 1.65rem; height: 1.65rem; }
-.scope-values { color: var(--text); }
-.scope-values:empty { display: none; }
+
 .project-index { justify-content: space-between; padding: 3.65rem 0 2.1rem; border-bottom: 1px solid var(--line); }
 #projeler { border-top: 1px solid var(--line); }
 .project-links { gap: 1.3rem; font-size: .9375rem; color: var(--muted); }
@@ -204,8 +199,6 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 1100px) {
   .wrap { width: 90%; }
-  .hero-layout { grid-template-columns: 1fr 1.12fr; gap: 2%; }
-  .hero-role { font-size: .83rem; }
   .navigation { gap: 2rem; }
   .project-facts { gap: .75rem 1rem; justify-content: space-between; }
   .project-facts dd { font-size: 1.1rem; }
@@ -213,10 +206,8 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 959px) {
   .project-showcase, .assembly[data-board="slave-eco"] .project-showcase { grid-template-columns: 1fr; gap: 2rem; }
   .assembly[data-board="slave-eco"] .assembly-figure { order: initial; }
-  .hero h1 { font-size: clamp(4.45rem,9.5vw,5.8rem); }
   .hero-intro { font-size: 1.03rem; }
   .hero-actions .button { padding: .675rem .94rem; }
-  .scope-caption { font-size: .8125rem; }
   .experience-row { gap: 2rem; }
 }
 @media (max-width: 799px) {
@@ -246,17 +237,13 @@ body:has(dialog[open]) { overflow: hidden; }
   }
   .navigation:has(.menu-toggle:not([hidden])) nav.is-open { display: flex; }
   nav.is-open a { font-size: 1rem; }
-  .hero-layout { grid-template-columns: minmax(0,1fr); gap: 2rem; padding-block: 3.15rem 2.25rem; }
-  .hero h1 { font-size: clamp(4.5rem, 14vw, 6.4rem); margin-block: .28em; }
-  .hero-role { font-size: clamp(.765rem,3.1vw,.9rem); letter-spacing: .035em; gap: .65rem; }
-  .hero-role::before { width: 1.5rem; }
-  .hero-intro { max-width: 44ch; font-size: 1.08rem; }
+  .hero-copy { padding-block: 3.7rem 4rem; }
+  .hero-role { gap: .55rem; font-size: clamp(.76rem, 2.8vw, .875rem); letter-spacing: .025em; }
+  .hero-role::before, .hero-role::after { width: clamp(.6rem, 4vw, 1.5rem); }
+  .hero h1 { font-size: clamp(2.5rem, 14.35vw, 5.6rem); margin: 1.1rem 0 1.3rem; }
+  .hero-intro { max-width: 46ch; font-size: 1.04rem; }
   .hero-actions { margin-top: 1.5rem; }
   .hero-actions .button { min-height: 3rem; padding: .65rem 1.15rem; }
-  .hero::before { mask-image: radial-gradient(ellipse 85% 43% at 65% 80%,black 20%,transparent 100%); }
-  .hero-image { width: 100%; max-width: 36rem; margin: .4rem auto 0; }
-  .hero-photo { aspect-ratio: 1.64; }
-  .scope-caption { font-size: .8125rem; margin-top: .8rem; }
   .project-index { flex-wrap: wrap; padding: 2.6rem 0 1.25rem; gap: .9rem; }
   .project-links { gap: .9rem; }
   .project-links a + a::before { margin-right: .4rem; }
@@ -275,9 +262,6 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 460px) {
   .hero-actions { gap: .65rem; }
   .hero-actions .button { font-size: .95rem; }
-  .scope-caption { gap: .3rem; }
-  .scope-reading { gap: .35rem; }
-  .scope-caption a { white-space: nowrap; }
   .project-facts div { flex: 1 1 auto; }
   .project-facts dt { font-size: .82rem; }
   .project-facts dd { font-size: 1rem; }
@@ -285,9 +269,11 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 370px) {
   .navigation { gap: 0; }
-  .hero-actions .button { padding: .7rem; }
-  .scope-caption { flex-wrap: wrap; font-size: .8125rem; }
-  .scope-reading svg { display: none; }
+  .brand { font-size: 1.06rem; gap: .4rem; }
+  .brand-mark { width: 1.65rem; }
+  .hero-actions { gap: .5rem; }
+  .hero-actions .button { padding: .66rem .56rem; gap: .4rem; font-size: .91rem; }
+  .hero-role::before, .hero-role::after { display: none; }
   .project-actions { gap: .45rem 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
