@@ -9,7 +9,7 @@ Bu sitede BLDC motor sürücüsü, SlaveECO röle ve kontrol kartı ile Pyro sen
 | Proje | Depoda neler var? |
 | --- | --- |
 | [BLDC motor sürücüsü](https://github.com/Savucu/BLDC-ESC) | STM32 kontrol yazılımı, üç fazlı inverter şeması, prototip videosu ve bitirme sunumu |
-| [Altium Designer ile PCB tasarımları](https://github.com/Savucu/PCB-) | Kontrol kartı, 3,3 V regülatör ve RGB LED kartının şemaları ile PCB yerleşimleri |
+| [KiCad ve Altium Designer ile PCB tasarımları](https://github.com/Savucu/PCB-Designs) | [SlaveECO kontrol kartının tasarım kararları](https://github.com/Savucu/PCB-Designs/tree/main/slave-eco), seviye sensörü ve diğer üç kartın şemaları ile PCB yerleşimleri |
 | [Güç elektroniği simülasyonları](https://github.com/Savucu/Power-Electronic) | LTspice devreleri, IR2104 kapı sürme sinyalleri ve faz gerilimleri |
 | [Pyro 4100 sensör devresi](https://github.com/Savucu/Pyro-4100-LTspice) | LM358 eşik ayarı, histerezis ve kısa darbe testleri |
 
